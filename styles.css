@@ -351,7 +351,7 @@ h1 .script, h2 .script {
 .team-portraits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 560px; }
 .team-portraits img { width: 100%; aspect-ratio: .80; object-fit: cover; border: 1px solid #c699725b; border-radius: 105px 105px 17px 17px; }
 .team-portraits img:nth-child(2) { margin-top: 26px; }
-.events-lead { min-height: clamp(533px,49vw,736px); position: relative; isolation: isolate; display: grid; align-items: center; background: #1d0d0b; padding-block: 48px 110px; margin-top: -3px; }
+.events-lead { min-height: clamp(633px,calc(49vw + 100px),836px); position: relative; isolation: isolate; display: grid; align-items: center; background: #1d0d0b; padding-block: 148px 110px; }
 .events-lead-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: 62% 55%; z-index: -2; }
 .events-lead::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#190b0be8 0%,#190b0ba6 37%,#17090633 73%),linear-gradient(0deg,#1e0b09d6,transparent 32%); }
 .events-lead .editorial-copy h1 { max-width: 970px; }
@@ -411,7 +411,7 @@ h1 .script, h2 .script {
   .journey-picture { border-radius: 19px 72px 19px 19px; }
   .journey-picture img { aspect-ratio: 1.31; }
   .team-portraits { max-width: 440px; }
-  .events-lead { min-height: 555px; align-items: end; padding-block: 115px 92px; }
+  .events-lead { min-height: 634px; align-items: end; padding-block: 115px 92px; }
   .events-lead::after { background: linear-gradient(0deg,#1c0a08f2 10%,#1c0c0bb3 62%,#1f0d0939 100%); }
   .events-lead-image { object-position: 64% 46%; }
   .event-program { margin-top: -30px; border-radius: 26px 26px 0 0; }
@@ -452,7 +452,7 @@ h1 .script, h2 .script {
 .motion-paused .event-program .event-chapter .event-chapter-picture.await-reveal { clip-path: none; }
 /* The wings share a single contour with the central logo recess. */
 html { scroll-padding-top: 95px; }
-body:not(.page-index) > main { padding-top: 100px; }
+body:not(.page-index, .page-eventos) > main { padding-top: 100px; }
 .site-dock { --dock-ink: #2c1117; --dock-line: #b77b5b96; position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; }
 .dock-shell { position: relative; width: min(1040px,calc(100% - 72px)); height: 113px; margin-inline: auto; transform: translateY(0); transition: transform .48s cubic-bezier(.21,.67,.25,1); }
 .site-dock[data-detached="true"] .dock-shell { transform: translateY(13px); }
@@ -504,7 +504,7 @@ body:not(.page-index) > main { padding-top: 100px; }
 .dock-shortcuts { display: none; }
 @media (max-width: 870px) {
   html { scroll-padding-top: 82px; }
-  body:not(.page-index) > main { padding-top: 82px; }
+  body:not(.page-index, .page-eventos) > main { padding-top: 82px; }
   .dock-shell { width: min(500px,calc(100% - 18px)); height: 94px; }
   .site-dock[data-detached="true"] .dock-shell { transform: translateY(9px); }
   .dock-wings .dock-shape-wide { display: none; }
@@ -756,6 +756,8 @@ a:hover .curve-arrow svg { transform: translateX(2px); }
 .board-gallery { --board-groove: #dca8798a; grid-template-columns: 1.1fr .9fr; background: #4b2524; }
 .board-gallery .gallery-feature-media img { height: 100%; min-height: 100%; border-radius: 0; }
 .board-gallery .gallery-feature-copy { border-radius: 0; padding-right: clamp(120px,16vw,207px); }
+.board-gallery .button { gap: 10px; padding-inline: 20px; }
+.board-gallery .button .curve-arrow { width: 23px; }
 @media (max-width: 780px) and (min-width: 591px) {
   .board-gallery { grid-template-columns: .95fr 1.05fr; }
   .board-gallery .gallery-feature-copy { padding-right: 29%; }
@@ -764,7 +766,7 @@ a:hover .curve-arrow svg { transform: translateX(2px); }
   .board-gallery { grid-template-columns: 1fr; }
   .board-services { padding: 14px 14% 26px 2%; }
   .board-services .service-list { padding-inline: 8px 6px; }
-  .board-gallery .gallery-feature-copy { padding: 29px 18% 50px 9%; }
+  .board-gallery .gallery-feature-copy { padding: 29px 18% 66px 11%; }
   .board-gallery .gallery-feature-copy h2 em { margin-inline-start: .12em; }
   .board-gallery .gallery-feature-media img { aspect-ratio: 1.32; }
 }
