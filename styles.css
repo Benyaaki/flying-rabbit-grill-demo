@@ -453,7 +453,7 @@ h1 .script, h2 .script {
 /* The wings share a single contour with the central logo recess. */
 html { scroll-padding-top: 95px; }
 body:not(.page-index, .page-eventos) > main { padding-top: 100px; }
-.site-dock { --dock-ink: #2c1117; --dock-line: #b77b5b96; position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; }
+.site-dock { --dock-ink: #2c1117; --dock-line: var(--cream); --dock-line-width: 1.5px; position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; }
 .dock-shell { position: relative; width: min(1040px,calc(100% - 72px)); height: 113px; margin-inline: auto; transform: translateY(0); transition: transform .48s cubic-bezier(.21,.67,.25,1); }
 .site-dock[data-detached="true"] .dock-shell { transform: translateY(13px); }
 .dock-wings {
@@ -465,7 +465,7 @@ body:not(.page-index, .page-eventos) > main { padding-top: 100px; }
   transition: clip-path .53s cubic-bezier(.23,.7,.25,1), opacity .31s ease;
 }
 .dock-wings svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.dock-wings path { fill: currentColor; stroke: var(--dock-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dock-wings path { fill: currentColor; stroke: var(--dock-line); stroke-width: var(--dock-line-width); vector-effect: non-scaling-stroke; }
 .dock-wings .dock-shape-small { display: none; }
 .site-dock[data-expanded="false"] .dock-wings { clip-path: inset(0 44% 7% round 28px); opacity: 0; }
 .dock-logo {
@@ -505,12 +505,33 @@ body:not(.page-index, .page-eventos) > main { padding-top: 100px; }
 @media (max-width: 870px) {
   html { scroll-padding-top: 82px; }
   body:not(.page-index, .page-eventos) > main { padding-top: 82px; }
+  .site-dock {
+    --dock-cap: 94px;
+    --dock-extension: clamp(110px, calc(100dvh - 120px), 292px);
+    --dock-open: 0px;
+    --dock-curve: cubic-bezier(.23,.7,.25,1);
+  }
+  .site-dock[data-ready][data-expanded="true"] { --dock-open: var(--dock-extension); }
   .dock-shell { width: min(500px,calc(100% - 18px)); height: 94px; }
   .site-dock[data-detached="true"] .dock-shell { transform: translateY(9px); }
+  .dock-wings {
+    block-size: calc(var(--dock-cap) + var(--dock-open));
+    transition: block-size .46s var(--dock-curve), clip-path .39s var(--dock-curve), opacity .28s;
+  }
+  .dock-wings::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(100% / 376) var(--dock-cap);
+    background: linear-gradient(#3c1a23, var(--dock-ink));
+    border-inline: var(--dock-line-width) solid var(--dock-line);
+  }
   .dock-wings .dock-shape-wide { display: none; }
-  .dock-wings .dock-shape-small { display: block; }
-  .site-dock[data-detached="false"] .dock-wings { clip-path: inset(0); opacity: 1; }
-  .site-dock[data-detached="true"] .dock-wings { clip-path: inset(0 46% 10% round 20px); opacity: 0; }
+  .dock-wings .dock-shape-small { position: absolute; inset: auto 0 0; display: block; height: var(--dock-cap); }
+  .site-dock[data-detached="false"] .dock-wings,
+  .site-dock[data-ready][data-expanded="true"] .dock-wings { clip-path: inset(0); opacity: 1; }
+  .site-dock[data-detached="true"][data-expanded="true"] .dock-wings { border-start-start-radius: 18px; border-start-end-radius: 18px; clip-path: inset(0 round 18px 18px 0 0); }
+  .site-dock[data-detached="true"][data-expanded="true"] .dock-wings::before { border-top: var(--dock-line-width) solid var(--dock-line); border-radius: 18px 18px 0 0; }
+  .site-dock[data-detached="true"][data-expanded="false"] .dock-wings { clip-path: inset(0 46% 10% round 20px); opacity: 0; }
   .dock-logo { top: 3px; width: 106px; height: 78px; }
   .dock-logo .dock-logo-art { width: 73px; }
   .site-dock[data-detached="false"] .dock-logo { width: 106px; height: 78px; }
@@ -522,30 +543,29 @@ body:not(.page-index, .page-eventos) > main { padding-top: 100px; }
   .dock-shortcuts button, .dock-shortcuts a { min-height: 42px; padding: 7px 9px; font-size: .86rem; letter-spacing: .01em; }
   .dock-shortcuts button { background: transparent; }
   .dock-shortcuts button:hover { background: #7332419e; }
-  .dock-shortcuts button span { font: 400 1rem/1 var(--body); }
+  .dock-menu-label svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .dock-menu-label[aria-expanded="true"] .dock-menu-open,
+  .dock-menu-label[aria-expanded="false"] .dock-menu-close { display: none; }
   .dock-shortcuts a { background: transparent; color: #f4d1aa; border-color: transparent; }
   .dock-shortcuts a:hover { color: #4a1b25; }
+  .site-dock[data-ready][data-expanded="true"] .dock-quote-short { visibility: hidden; }
   .dock-nav {
-    inset: 96px 4px auto;
+    inset: 76px clamp(15px,5vw,29px) auto;
     height: auto;
-    max-height: calc(100dvh - 114px);
+    max-height: calc(var(--dock-extension) - 33px);
+    align-content: start;
     overflow-y: auto;
     overscroll-behavior: contain;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 10px;
-    background: var(--dock-ink);
-    border: 1px solid var(--dock-line);
-    border-radius: 24px;
+    gap: 0;
+    padding: 6px 4px;
     pointer-events: auto;
-    transform-origin: 50% 0;
-    transform: scale(1);
-    transition: opacity .25s, transform .32s cubic-bezier(.23,.7,.25,1), top .27s;
+    scrollbar-width: thin;
+    transition: opacity .23s .12s, translate .31s .07s var(--dock-curve);
   }
   .site-dock:not([data-ready]) .dock-nav { display: none; }
-  .site-dock[data-detached="true"] .dock-nav { top: 39px; padding-top: 41px; max-height: calc(100dvh - 59px); }
-  .dock-nav[aria-hidden="true"] { transform: scale(.35,.82); translate: 0 0; pointer-events: none; transition: opacity .15s, transform .25s, visibility 0s .2s; }
+  .dock-nav[aria-hidden="true"] { translate: 0 -8px; pointer-events: none; transition: opacity .12s, translate .2s, visibility 0s .12s; }
   .dock-links, .dock-links-right { display: grid; grid-column: 1; gap: 3px; }
   .dock-links a { min-height: 43px; justify-content: start; padding-inline: 15px; }
   .dock-links a.dock-quote { justify-content: space-between; }
@@ -685,29 +705,20 @@ a:hover .curve-arrow svg { transform: translateX(2px); }
 @media (max-width: 870px) {
   .site-dock :is(button,a) { -webkit-tap-highlight-color: transparent; }
   .dock-logo:active .dock-logo-art { scale: .97; }
-  .site-dock[data-expanded="true"]::before { content: ""; position: fixed; inset: 0; background: #160b0c45; pointer-events: none; }
-  .dock-nav {
-    inset-inline: 4px;
-    gap: 0;
-    padding: 11px 15px 15px;
-    border-color: #c5916d8f;
-    border-radius: 24px 24px 30px 30px;
-    background: linear-gradient(156deg,#51252b 0%,#351820 60%,#2d141a 100%);
-    transform-origin: 50% 0;
-  }
-  .site-dock[data-detached="true"] .dock-nav { padding-top: 44px; }
+  .site-dock::before { content: ""; position: fixed; inset: 0; background: #160b0c65; opacity: 0; pointer-events: none; transition: opacity .28s; }
+  .site-dock[data-ready][data-expanded="true"]::before { opacity: 1; }
   .dock-links { width: 100%; gap: 0; }
   .dock-links a {
     display: grid;
     grid-template-columns: 28px 1fr 24px;
     justify-content: stretch;
     align-items: center;
-    min-height: 49px;
+    min-height: 44px;
     padding: 6px 10px;
     gap: 11px;
     text-align: start;
     font-size: 1rem;
-    border-radius: 11px;
+    border-radius: 8px;
   }
   .dock-links a:not(.dock-quote) + a:not(.dock-quote),
   .dock-links-right a:first-child { border-top-color: #ddaa7c24; }
@@ -723,9 +734,9 @@ a:hover .curve-arrow svg { transform: translateX(2px); }
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .dock-link-next { width: 24px; height: 24px; color: #eab280; border: 1px solid #c991646b; border-radius: 50%; }
+  .dock-link-next { width: 24px; height: 24px; color: #eab280; }
   .dock-link-next svg { width: 13px; height: 13px; }
-  .dock-links a.dock-quote { margin-top: 9px; border-radius: 12px; }
+  .dock-links a.dock-quote { margin-top: 9px; border-radius: 24px; }
   .dock-links .dock-quote .dock-link-icon { color: #782d3d; }
   .dock-links .dock-quote .curve-arrow { justify-self: center; width: 23px; }
   .dock-nav[aria-hidden="false"] .dock-links a { animation: dock-entry .28s both ease-out; }

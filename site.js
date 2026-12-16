@@ -94,6 +94,7 @@ if (journey) {
 const dock = document.querySelector(".site-dock");
 const dockLogo = dock.querySelector(".dock-logo");
 const dockMenuLabel = dock.querySelector(".dock-menu-label");
+const dockMenuText = dockMenuLabel.querySelector(".dock-menu-text");
 const dockShortcuts = dock.querySelector(".dock-shortcuts");
 const dockNav = dock.querySelector(".dock-nav");
 const compactDock = matchMedia("(max-width: 870px)");
@@ -108,6 +109,7 @@ function setDockMenu(open) {
   dockLogo.setAttribute("aria-expanded", String(open));
   dockLogo.setAttribute("aria-label", open ? "Cerrar menú de Flying Rabbit Grill" : "Abrir menú de Flying Rabbit Grill");
   dockMenuLabel.setAttribute("aria-expanded", String(open));
+  dockMenuText.textContent = open ? "Cerrar" : "Menú";
   dockNav.setAttribute("aria-hidden", String(!open));
   dockNav.inert = !open;
 }
