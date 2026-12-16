@@ -1,0 +1,34 @@
+.experience-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 46% 46% 27px 27px;
+}
+.experience-cover .experience-picture img {
+  border-radius: 0;
+  object-position: 29% var(--experience-photo-y, 48%);
+}
+.experience-lead::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(110px, 35%, 260px);
+  content: "";
+  background: radial-gradient(ellipse at 67% 100%, #b6513b55, transparent 72%);
+  opacity: var(--experience-warmth, 0);
+  pointer-events: none;
+}
+.experience-layout { position: relative; z-index: 1; }
+.journey-section {
+  z-index: 2;
+  translate: var(--experience-rise, none);
+  border-top: 1px solid #a77a56a0;
+}
+.journey-section:focus { outline: none; }
+@media (min-width: 651px) {
+  .experience-layout .editorial-copy h1 { font-size: clamp(4.8rem, 11.2vw, 10.15rem); }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .experience-cover .experience-picture img { object-position: 50% var(--experience-photo-y, 48%); }
+}
+
